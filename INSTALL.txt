@@ -1,0 +1,237 @@
+==============================================
+  IRPF Anual — Skill para Claude (v2026.2)
+==============================================
+
+Skill auxiliar para a Declaração de Ajuste Anual do IRPF
+(Brasil). Funciona melhor nos modos COWORK e CODE do
+aplicativo desktop do Claude — modos em que Claude tem
+filesystem, execução de comandos e capacidade agêntica
+necessárias para rodar o fluxo completo.
+
+O aplicativo desktop do Claude tem 3 modalidades:
+  • Chat    — conversa simples (limitado, ver Opção C)
+  • Cowork  — Claude agêntico no desktop com filesystem
+              [RECOMENDADO PARA ESTA SKILL]
+  • Code    — terminal/IDE para devs [TAMBÉM FUNCIONA BEM]
+
+Disponibilidade do Cowork: planos Pro, Max, Team e
+Enterprise (Cowork foi GA em 2026; Projects no Cowork
+foram lançados em março/2026).
+
+
+----------------------------------------------
+  OPÇÃO A — Modo COWORK (recomendada)
+----------------------------------------------
+
+PASSO 1 — Instalar a Skill (escopo usuário, uma vez só):
+
+  Descompactar o irpf-anual-skill-v2026.2.zip e copiar
+  a pasta inteira para a pasta de skills do Claude:
+
+  mkdir -p ~/.claude/skills
+  cp -r irpf-anual-skill ~/.claude/skills/irpf-anual
+
+  Verificar:
+    ls ~/.claude/skills/irpf-anual/SKILL.md
+
+  Claude auto-detecta qualquer skill nessa pasta — não
+  precisa registrar nada.
+
+PASSO 2 — Criar um Project no Cowork para o ciclo do ano:
+
+  a) Abra o aplicativo desktop do Claude e selecione o
+     modo COWORK.
+
+  b) Na barra lateral esquerda, clique em "Projects" e
+     em seguida no botão "+".
+
+  c) Três opções aparecem — escolha uma:
+       1. "Start from scratch"   → cria pasta nova no seu
+                                    computador
+       2. "Import from project"  → reusa um Project que
+                                    você já tem no Chat
+       3. "Use an existing folder" → aponta para uma
+                                     pasta sua existente
+
+     Recomendado: "Start from scratch". Dê o nome
+     "IRPF 2027" (ou ano corrente) e escolha onde salvar
+     no seu computador (ex.: ~/Documents/IRPF-2027/).
+
+PASSO 3 — Colocar seus documentos do ano dentro do Project:
+
+  Mova ou copie os PDFs para a pasta do Project criada
+  no passo anterior. Sugestão de subpasta "documents/":
+
+    ~/Documents/IRPF-2027/documents/
+      - Declaração IRPF do ano anterior (PDF)
+      - Pré-preenchida atual (PDF)
+      - Informes de rendimentos (bancos, empregador, etc.)
+      - Extrato anual do plano de saúde
+      - Comprovantes da escola
+      - (e outros conforme seu perfil)
+
+PASSO 4 — Iniciar a conversa:
+
+  Dentro do Project criado, comece dizendo algo como:
+
+    "Quero fazer minha declaração IRPF 2027.
+     Use a skill 'irpf-anual' e me ajude seguindo o
+     fluxo de 5 rounds. Meus documentos estão em
+     ./documents/."
+
+  Claude carrega o SKILL.md automaticamente, identifica
+  seu perfil (Tipo S/M/C) no Round 1 e segue o fluxo.
+
+Observação: a Memory do Project no Cowork persiste o
+contexto entre sessões — você pode pausar e retomar
+dias depois sem reexplicar onde parou. O STATUS.md
+(P17 da Skill) é o save game canônico, complementar à
+Memory.
+
+
+----------------------------------------------
+  OPÇÃO B — Claude Code (modo do app ou CLI)
+  Para quem usa terminal/IDE ou já familiar com Code
+----------------------------------------------
+
+Selecione a modalidade CODE no app desktop, OU use o
+Claude Code CLI / extensão IDE diretamente.
+
+Instalação da Skill (mesma path do Cowork — instalando
+uma vez já vale para ambos os modos):
+
+  # Escopo usuário (vale em qualquer pasta):
+  mkdir -p ~/.claude/skills
+  cp -r irpf-anual-skill ~/.claude/skills/irpf-anual
+
+  # OU escopo de projeto específico:
+  mkdir -p <seu-projeto>/.claude/skills/
+  cp -r irpf-anual-skill <seu-projeto>/.claude/skills/irpf-anual
+
+Em uma nova sessão Claude Code (dentro da pasta com seus
+documentos), basta falar sobre IRPF — a Skill é detectada
+automaticamente pelo manifesto SKILL.md.
+
+
+----------------------------------------------
+  OPÇÃO C — Modo CHAT simples (Projects/Knowledge)
+  Funciona, mas com mais limitações
+----------------------------------------------
+
+Se você só tem acesso ao Chat (claude.ai no navegador,
+app móvel, ou modalidade Chat do desktop), dá para usar
+como "biblioteca de conhecimento" via Projects:
+
+1. Em claude.ai (web) ou no modo Chat do desktop, clique
+   em "Projects" no menu lateral esquerdo.
+
+2. Crie um Project novo (ex.: "IRPF 2027").
+
+3. Dentro do Project, procure a área de "Project
+   knowledge" / "Knowledge" / "Add knowledge" (o nome
+   varia). Geralmente aparece como:
+     - Painel à direita do Project, OU
+     - Botão "+" / "Add files" próximo ao campo de
+       mensagem
+
+4. Arraste TODOS os arquivos da pasta descompactada
+   irpf-anual-skill/ para essa área:
+     - SKILL.md (mais importante)
+     - README.md, CHANGELOG.md, LICENSE
+     - pasta REFERENCE/ inteira (8 arquivos)
+     - pasta TEMPLATES/ inteira (3 arquivos)
+   (Pode ignorar STRESS-TEST-REPORT.md e INSTALL.txt —
+    são auxiliares.)
+
+5. Adicione seus documentos do ano no mesmo Knowledge.
+
+6. Inicie a conversa no Project com:
+   "Quero fazer minha declaração IRPF 2027. Use a
+    SKILL.md no Knowledge e me ajude seguindo o
+    fluxo de 5 rounds."
+
+Limitações do modo Chat:
+- Não executa comandos no seu sistema (não abre PDFs
+  com senha, não roda pdftotext, não escreve arquivos
+  locais).
+- PDFs grandes/protegidos: você precisa extrair texto
+  antes manualmente.
+- Para perfis Tipo M ou C (médio/complexo), Cowork ou
+  Code rendem MUITO mais.
+
+
+----------------------------------------------
+  FLUXO ESPERADO (qualquer modo)
+----------------------------------------------
+
+Round 1 — Triagem rápida (5 perguntas; 2 primeiras
+          detectam Tipo S/M/C)
+Round 2 — Coleta dos 2 arquivos-âncora (declaração do
+          ano anterior + pré-preenchida)
+Round 3 — Análise automática (Claude extrai perfil)
+Round 4 — Checklist customizado + perguntas cirúrgicas
+Round 5 — Execução do plano (Fases 0-9)
+
+
+----------------------------------------------
+  TEMPO ESTIMADO POR PERFIL
+----------------------------------------------
+
+Tipo S — Simples (CLT + <5 bens + sem RV + sem exterior):
+  1-3 dias
+
+Tipo M — Médio (múltiplas fontes ou RV ou 5-30 bens):
+  3-7 dias
+
+Tipo C — Complexo (exterior, family office, fundos
+  exclusivos, stock grants, 30+ bens):
+  7-14 dias
+
+
+----------------------------------------------
+  IMPORTANTE
+----------------------------------------------
+
+- Esta é ferramenta de ASSISTÊNCIA, não substituto de
+  contador profissional.
+
+- A Skill NÃO submete declaração nem acessa e-CAC,
+  gov.br, sites de bancos. Você faz isso manualmente.
+
+- Regras IRPF mudam todo ano — sempre verificar Manual
+  RFB e Perguntão do exercício corrente em caso de
+  dúvida. A Skill avisa quando consultar.
+
+- Use por sua conta e risco. Os autores não se
+  responsabilizam por declarações entregues incorretamente.
+
+
+----------------------------------------------
+  ARQUIVOS NO PACOTE
+----------------------------------------------
+
+irpf-anual-skill/
+├── SKILL.md                      manifesto (Claude lê auto)
+├── README.md                     visão geral
+├── CHANGELOG.md                  histórico de versões
+├── LICENSE                       MIT License
+├── INSTALL.txt                   este arquivo
+├── STRESS-TEST-REPORT.md         relatório de validação
+├── REFERENCE/
+│   ├── 00-plano-mestre.md        plano completo Fases 0-9
+│   ├── 01-codigos-fichas-irpf.md códigos das Fichas
+│   ├── 02-licoes-aprendidas.md   18 princípios + truques
+│   ├── 03-glossario.md           termos técnicos
+│   ├── 04-pgd-knowledge-base.md  mapa do programa PGD
+│   ├── 05-truques-e-armadilhas.md 11 truques + 15 armadilhas
+│   ├── 06-fontes-oficiais.md     hierarquia de fontes
+│   └── 07-manual-irpf-embutido.md manual IRPF resumido
+└── TEMPLATES/
+    ├── STATUS.md                 save game do ciclo
+    ├── checklist-documentos.md   checklist por perfil
+    └── tabela-mestra-bens.md     reconciliação de bens
+
+
+Versão: 2026.2
+Data: 2026-05-24
+Licença: MIT
